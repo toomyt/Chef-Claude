@@ -6,11 +6,19 @@ import { getRecipeFromChefClaude } from "./ai"
 export default function Main() {
     const [ingredients, setIngredients] = React.useState([])
     const [recipe, setRecipe] = React.useState("")
+    const recipeSection = React.useRef(null)
+
+    React.useEffect(() => {
+        if (recipe !== "" && recipeSection.current !== null) {
+            recipeSection.current.scrollIntoView({behavior: "smooth"})
+        }
+    }, [recipe])
 
     async function getRecipe() {
         const recipeMarkdown = await getRecipeFromChefClaude(ingredients)
         setRecipe(recipeMarkdown)
     }
+
 
     function addIngredient(formData) {
         const newIngredient = formData.get("ingredient")
@@ -31,6 +39,7 @@ export default function Main() {
 
             {ingredients.length > 0 &&
                 <IngredientsList
+                    ref = {recipeSection}
                     ingredients={ingredients}
                     getRecipe={getRecipe}
                 />
